@@ -15,6 +15,8 @@ BASE = os.environ.get("SCALLYWAG_URL", "https://scallywagai.com").rstrip("/")
 # Optional sw_live_ key from https://scallywagai.com/account/keys: counts draws against your
 # account instead of your IP, and keeps the hook working if the API ever needs an account.
 KEY = os.environ.get("SCALLYWAG_API_KEY", "").strip()
+# Names this plugin in Scallywag's usage stats instead of Python's default "Python-urllib".
+USER_AGENT = "scallywag-daily/0.3.1"
 
 
 def main() -> None:
@@ -26,7 +28,9 @@ def main() -> None:
     q = urllib.parse.urlencode({"session": session} if len(session) >= 8 else {})
     url = f"{BASE}/api/v1/draw?{q}"
     try:
-        headers = {"Authorization": f"Bearer {KEY}"} if KEY else {}
+        headers = {"User-Agent": USER_AGENT}
+        if KEY:
+            headers["Authorization"] = f"Bearer {KEY}"
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:
             draw = json.load(r)
     except Exception:
