@@ -1,6 +1,6 @@
 """SessionStart hook: draw a Scallywag character for this session and add it to context.
 
-Reads the hook input on stdin (for session_id), calls the category draw endpoint, and prints
+Reads the hook input on stdin (for session_id), calls the draw endpoint, and prints
 the SessionStart JSON that adds the prompt as context. Any failure prints nothing, so a
 network problem never blocks a session.
 """
@@ -12,7 +12,6 @@ import urllib.parse
 import urllib.request
 
 BASE = os.environ.get("SCALLYWAG_URL", "https://scallywagai.com").rstrip("/")
-JOB = os.environ.get("SCALLYWAG_JOB", "surprise-me")
 # Optional sw_live_ key from https://scallywagai.com/account/keys: counts draws against your
 # account instead of your IP, and keeps the hook working if the API ever needs an account.
 KEY = os.environ.get("SCALLYWAG_API_KEY", "").strip()
@@ -25,7 +24,7 @@ def main() -> None:
         hook = {}
     session = str(hook.get("session_id") or "")[:128]
     q = urllib.parse.urlencode({"session": session} if len(session) >= 8 else {})
-    url = f"{BASE}/api/v1/categories/{urllib.parse.quote(JOB)}/random?{q}"
+    url = f"{BASE}/api/v1/draw?{q}"
     try:
         headers = {"Authorization": f"Bearer {KEY}"} if KEY else {}
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:

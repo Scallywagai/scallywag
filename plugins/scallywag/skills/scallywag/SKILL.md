@@ -22,12 +22,12 @@ Search in plain words, using the user's own description: `list_personas` with `q
 curl -s "https://scallywagai.com/api/v1/personas?q=stern+reviewer&limit=5"
 ```
 
-Each item has `slug`, `name`, `logline` (them introducing themselves), `temper` (calm, warm or spicy) and `categories`. Pick the best fit. If the user wants to choose, show two or three names with their loglines and let them pick.
+Each item has `slug`, `name`, `logline` (them introducing themselves), and `temper` (calm, warm or spicy). Any character works for any task, so pick on personality: the user's words, not the work at hand. If the user wants to choose, show two or three names with their loglines and let them pick.
 
-For "surprise me" or "someone for <job>", draw one instead (jobs: code, ops, research, learn, write, data, assistant, ideas, coach, or surprise-me):
+For "surprise me", draw one at random instead (add `?vibe=calm`, `warm` or `spicy` to narrow it):
 
 ```bash
-curl -s "https://scallywagai.com/api/v1/categories/code/random"
+curl -s "https://scallywagai.com/api/v1/draw"
 ```
 
 That response already contains the prompt as `prompt`, so skip step 2.
