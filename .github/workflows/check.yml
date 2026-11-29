@@ -1,0 +1,25 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Gemini CLI extensions must live at the repo root, so the skill has a second copy there.
+      - name: Root skill matches the plugin's skill
+        run: diff -u plugins/scallywag/skills/scallywag/SKILL.md skills/scallywag/SKILL.md
+      - name: Manifests are valid JSON
+        run: |
+          for f in $(git ls-files '*.json'); do python3 -m json.tool "$f" > /dev/null || { echo "invalid: $f"; exit 1; }; done
+      - name: Versions agree
+        run: |
+          v() { python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version'])" "$1"; }
+          a=$(v plugins/scallywag/.claude-plugin/plugin.json)
+          for f in plugins/scallywag/plugin.json plugins/scallywag/.cursor-plugin/plugin.json gemini-extension.json; do
+            [ "$(v $f)" = "$a" ] || { echo "$f has $(v $f), expected $a"; exit 1; }
+          done

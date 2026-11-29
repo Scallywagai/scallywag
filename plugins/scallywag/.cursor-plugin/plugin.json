@@ -1,0 +1,23 @@
+{
+  "name": "scallywag",
+  "version": "0.3.0",
+  "description": "Ask for a personality and your agent puts on a Scallywag character: \"grab a stern personality from Scallywag\". Adds the Scallywag MCP server; the first use opens a browser to sign in (accounts are free).",
+  "homepage": "https://scallywagai.com/developers",
+  "repository": "https://github.com/Scallywagai/scallywag",
+  "license": "MIT",
+  "keywords": [
+    "persona",
+    "personality",
+    "character"
+  ],
+  "author": {
+    "name": "Scallywag"
+  },
+  "logo": "https://scallywagai.com/icon-512.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "scallywag": {
+      "url": "https://scallywagai.com/mcp"
+    }
+  }
+}

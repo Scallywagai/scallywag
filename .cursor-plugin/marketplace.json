@@ -1,0 +1,12 @@
+{
+  "name": "scallywag",
+  "owner": {
+    "name": "Scallywag"
+  },
+  "plugins": [
+    {
+      "name": "scallywag",
+      "source": "plugins/scallywag"
+    }
+  ]
+}

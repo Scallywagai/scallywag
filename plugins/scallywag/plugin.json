@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scallywag",
+  "version": "0.3.0",
+  "description": "Ask for a personality and your agent puts on a Scallywag character: \"grab a stern personality from Scallywag\". Adds the Scallywag MCP server; the first use opens a browser to sign in (accounts are free).",
+  "homepage": "https://scallywagai.com/developers",
+  "repository": "https://github.com/Scallywagai/scallywag",
+  "license": "MIT",
+  "keywords": [
+    "persona",
+    "personality",
+    "character"
+  ],
+  "author": {
+    "name": "Scallywag",
+    "url": "https://scallywagai.com"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scallywag",
+        "shortDescription": "Personalities for your agent",
+        "longDescription": "Hand-written characters for your coding agent: a stern reviewer, a calm incident lead, a theatrical tutor and more. A character changes how your agent talks, never what it's allowed to do.",
+        "developerName": "Scallywag",
+        "category": "Productivity",
+        "websiteURL": "https://scallywagai.com",
+        "privacyPolicyURL": "https://scallywagai.com/privacy",
+        "termsOfServiceURL": "https://scallywagai.com/terms",
+        "defaultPrompt": "Grab a stern personality from Scallywag"
+      }
+    }
+  }
+}
