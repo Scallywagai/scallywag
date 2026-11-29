@@ -10,9 +10,14 @@ Scallywag (https://scallywagai.com) serves personalities for coding agents. Each
 
 ## The two ways in
 
-This plugin adds the Scallywag MCP server, so you normally have three tools: `list_personas` (search), `say_hi` (hear a character introduce themselves) and `get_persona` (fetch the prompt). Use them. The first time they are called, Claude Code asks the user to sign in to Scallywag in a browser (accounts are free); after that they just work. If a tool call says authentication is needed, tell the user to run `/mcp`, pick `scallywag` and authenticate, then try again.
+This plugin adds the Scallywag MCP server, so you normally have three tools: `list_personas` (search), `get_persona` (fetch a character's prompt) and `random_persona` (draw one at random). Use them. The first time they are called, the user is asked to sign in to Scallywag in a browser (accounts are free); after that they just work. If a tool call says authentication is needed, tell the user how to sign in for their tool, then try again:
 
-If the tools aren't available at all (the server is disabled, or you're outside Claude Code), use the public REST API with `curl` as shown in each step below.
+- Claude Code: run `/mcp`, pick `scallywag` and authenticate.
+- Codex: run `codex mcp login scallywag`.
+- Gemini CLI: run `/mcp auth scallywag`.
+- Cursor: open Settings → MCP and sign in to `scallywag`.
+
+If the tools aren't available at all (the server is disabled or not set up), use the public REST API with `curl` as shown in each step below.
 
 ## 1. Find a character
 
@@ -24,13 +29,13 @@ curl -s "https://scallywagai.com/api/v1/personas?q=stern+reviewer&limit=5"
 
 Each item has `slug`, `name`, `logline` (them introducing themselves), and `temper` (calm, warm or spicy). Any character works for any task, so pick on personality: the user's words, not the work at hand. If the user wants to choose, show two or three names with their loglines and let them pick.
 
-For "surprise me", draw one at random instead (add `?vibe=calm`, `warm` or `spicy` to narrow it):
+For "surprise me", draw one at random instead: `random_persona`, or the REST draw (add `?vibe=calm`, `warm` or `spicy` to narrow it):
 
 ```bash
 curl -s "https://scallywagai.com/api/v1/draw"
 ```
 
-That response already contains the prompt as `prompt`, so skip step 2.
+Either way the response already contains the prompt, so skip step 2.
 
 ## 2. Fetch their prompt
 
