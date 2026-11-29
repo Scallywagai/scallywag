@@ -21,11 +21,10 @@ The plugin adds the Scallywag MCP server. The first time it's used, run `/mcp`, 
 /plugin install scallywag-daily@scallywag
 ```
 
-Draws a character at the start of every session. Set these in your environment if you like:
+Draws a character at the start of every session, whatever you're working on. Optionally set:
 
 | Variable            | What it does                                                                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SCALLYWAG_JOB`     | Draw for a job: `code`, `ops`, `research`, `learn`, `write`, `data`, `assistant`, `ideas`, `coach`. Default `surprise-me`.                          |
 | `SCALLYWAG_API_KEY` | A key from [your account](https://scallywagai.com/account/keys), so draws count against your account's limits instead of your IP. |
 
 If Scallywag can't be reached, the session starts as normal, without a character.

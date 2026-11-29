@@ -16,7 +16,7 @@
     {
       "name": "scallywag-daily",
       "source": "./plugins/scallywag-daily",
-      "description": "A new Scallywag character in every session (set SCALLYWAG_JOB to pick a job)."
+      "description": "A new Scallywag character in every session."
     }
   ]
 }
