@@ -16,7 +16,7 @@ BASE = os.environ.get("SCALLYWAG_URL", "https://scallywagai.com").rstrip("/")
 # account instead of your IP, and keeps the hook working if the API ever needs an account.
 KEY = os.environ.get("SCALLYWAG_API_KEY", "").strip()
 # Names this plugin in Scallywag's usage stats instead of Python's default "Python-urllib".
-USER_AGENT = "scallywag-daily/0.3.1"
+USER_AGENT = "scallywag-daily/0.3.2"
 
 
 def main() -> None:
