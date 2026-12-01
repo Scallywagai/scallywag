@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scallywag",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Ask for a personality and your agent puts on a Scallywag character: \"grab a stern personality from Scallywag\". Adds the Scallywag MCP server; the first use opens a browser to sign in (accounts are free).",
   "homepage": "https://scallywagai.com/developers",
   "repository": "https://github.com/Scallywagai/scallywag",
@@ -24,9 +24,12 @@
         "developerName": "Scallywag",
         "category": "Productivity",
         "websiteURL": "https://scallywagai.com",
+        "supportURL": "https://github.com/Scallywagai/scallywag/issues",
         "privacyPolicyURL": "https://scallywagai.com/privacy",
         "termsOfServiceURL": "https://scallywagai.com/terms",
-        "defaultPrompt": "Grab a stern personality from Scallywag"
+        "defaultPrompt": "Grab a stern personality from Scallywag",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
       }
     }
   }

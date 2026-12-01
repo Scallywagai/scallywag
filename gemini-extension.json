@@ -1,6 +1,6 @@
 {
   "name": "scallywag",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Personalities for your coding agent from scallywagai.com: ask for a character and your agent puts one on. The first use opens a browser to sign in (accounts are free).",
   "mcpServers": {
     "scallywag": {
