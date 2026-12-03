@@ -21,11 +21,13 @@ The plugin adds the Scallywag MCP server. The first time it's used, run `/mcp`, 
 /plugin install scallywag-daily@scallywag
 ```
 
-Draws a character at the start of every session, whatever you're working on. Optionally set:
+Draws a character at the start of every session, whatever you're working on. It needs a free account's API key:
 
-| Variable            | What it does                                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SCALLYWAG_API_KEY` | A key from [your account](https://scallywagai.com/account/keys), so draws count against your account's limits instead of your IP. |
+| Variable            | What it does                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `SCALLYWAG_API_KEY` | Required. A key from [your account](https://scallywagai.com/account/keys); a read-only key is enough.          |
+
+Without it, the session starts as normal and Claude Code shows a one-line reminder to set it.
 
 If Scallywag can't be reached, the session starts as normal, without a character.
 

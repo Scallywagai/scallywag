@@ -1,25 +1,38 @@
 """SessionStart hook: draw a Scallywag character for this session and add it to context.
 
-Reads the hook input on stdin (for session_id), calls the draw endpoint, and prints
-the SessionStart JSON that adds the prompt as context. Any failure prints nothing, so a
+Reads the hook input on stdin (for session_id), calls the draw endpoint with the user's
+API key, and prints the SessionStart JSON that adds the prompt as context. A missing or
+refused key shows the user a one-line note instead; any other failure prints nothing, so a
 network problem never blocks a session.
 """
 
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
 BASE = os.environ.get("SCALLYWAG_URL", "https://scallywagai.com").rstrip("/")
-# Optional sw_live_ key from https://scallywagai.com/account/keys: counts draws against your
-# account instead of your IP, and keeps the hook working if the API ever needs an account.
+# A free account's sw_live_ key from https://scallywagai.com/account/keys (draws need one).
 KEY = os.environ.get("SCALLYWAG_API_KEY", "").strip()
+KEYS_URL = f"{BASE}/account/keys"
 # Names this plugin in Scallywag's usage stats instead of Python's default "Python-urllib".
-USER_AGENT = "scallywag-daily/0.3.2"
+USER_AGENT = "scallywag-daily/0.4.0"
+
+
+def note(message: str) -> None:
+    """Shows the user a one-line message; the agent's context is left alone."""
+    print(json.dumps({"systemMessage": message}))
 
 
 def main() -> None:
+    if not KEY:
+        note(
+            f"Scallywag Daily: no character this session. Set SCALLYWAG_API_KEY to a key "
+            f"from {KEYS_URL} (accounts are free)."
+        )
+        return
     try:
         hook = json.load(sys.stdin)
     except Exception:
@@ -28,11 +41,16 @@ def main() -> None:
     q = urllib.parse.urlencode({"session": session} if len(session) >= 8 else {})
     url = f"{BASE}/api/v1/draw?{q}"
     try:
-        headers = {"User-Agent": USER_AGENT}
-        if KEY:
-            headers["Authorization"] = f"Bearer {KEY}"
+        headers = {"User-Agent": USER_AGENT, "Authorization": f"Bearer {KEY}"}
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=8) as r:
             draw = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            note(
+                f"Scallywag Daily: Scallywag didn't accept SCALLYWAG_API_KEY. Make a new key "
+                f"at {KEYS_URL}."
+            )
+        return
     except Exception:
         return
     persona = draw.get("persona") or {}
