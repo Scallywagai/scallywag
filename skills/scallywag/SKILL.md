@@ -17,7 +17,7 @@ This plugin adds the Scallywag MCP server, so you normally have three tools: `li
 - Gemini CLI: run `/mcp auth scallywag`.
 - Cursor: open Settings → MCP and sign in to `scallywag`.
 
-If the tools aren't available at all (the server is disabled or not set up), use the public REST API with `curl` as shown in each step below.
+If the tools aren't available at all (the server is disabled or not set up), use the REST API with `curl` as shown in each step below. Searching is open to anyone; fetching a prompt or drawing a character needs the user's API key in `SCALLYWAG_API_KEY` (they make one, free, at https://scallywagai.com/account/keys). If it isn't set, ask the user to create a key and set it, or to sign in to the MCP server instead. Never ask them to paste the key into the chat.
 
 ## 1. Find a character
 
@@ -32,7 +32,7 @@ Each item has `slug`, `name`, `logline` (them introducing themselves), and `temp
 For "surprise me", draw one at random instead: `random_persona`, or the REST draw (add `?vibe=calm`, `warm` or `spicy` to narrow it):
 
 ```bash
-curl -s "https://scallywagai.com/api/v1/draw"
+curl -s -H "Authorization: Bearer $SCALLYWAG_API_KEY" "https://scallywagai.com/api/v1/draw"
 ```
 
 Either way the response already contains the prompt, so skip step 2.
@@ -42,7 +42,8 @@ Either way the response already contains the prompt, so skip step 2.
 `get_persona` with the slug, or
 
 ```bash
-curl -s "https://scallywagai.com/api/v1/personas/<slug>/prompt?format=agents_md&intensity=full"
+curl -s -H "Authorization: Bearer $SCALLYWAG_API_KEY" \
+  "https://scallywagai.com/api/v1/personas/<slug>/prompt?format=agents_md&intensity=full"
 ```
 
 Use `intensity=pinch` if the user wants just a hint of character.

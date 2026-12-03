@@ -1,7 +1,7 @@
 {
   "name": "scallywag-daily",
-  "version": "0.3.2",
-  "description": "A new Scallywag character in every Claude Code session, whatever you're working on. Optional SCALLYWAG_API_KEY (from scallywagai.com/account/keys) for your account's limits.",
+  "version": "0.4.0",
+  "description": "A new Scallywag character in every Claude Code session, whatever you're working on. Needs SCALLYWAG_API_KEY, a free account's key from scallywagai.com/account/keys.",
   "author": {
     "name": "Scallywag",
     "url": "https://scallywagai.com"
